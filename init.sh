@@ -18,6 +18,8 @@ cat /proc/interrupts
 
 echo "RHETSIM_INIT_OK"
 
-# cttyhack makes the console our controlling terminal so the shell gets job
-# control and a prompt. exec keeps the shell as PID 1.
-exec cttyhack /bin/sh -i
+# The kernel hands PID 1 /dev/console fds, which cannot serve as a ctty.
+# Reopen the real serial device, then become a session leader and attach it
+# as the controlling terminal (setsid -c) so ash can enable job control.
+exec </dev/ttyS0 >/dev/ttyS0 2>&1
+exec setsid -c /bin/sh -i

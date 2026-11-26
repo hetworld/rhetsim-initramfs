@@ -19,7 +19,7 @@ slink /bin/sh busybox 0777 0 0
 slink /bin/cat busybox 0777 0 0
 slink /bin/mount busybox 0777 0 0
 slink /bin/sleep busybox 0777 0 0
-slink /bin/cttyhack busybox 0777 0 0
+slink /bin/setsid busybox 0777 0 0
 slink /bin/ls busybox 0777 0 0
 slink /bin/dmesg busybox 0777 0 0
 slink /bin/ps busybox 0777 0 0
